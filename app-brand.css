@@ -7,3 +7,19 @@ body #root .text-sm { font-size:15px; line-height:1.6; }
 body #root :is(input,textarea,select) { font-size:16px; }
 
 .app-legal{margin-left:238px;padding:20px 28px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;font:400 14px/1.6 Commissioner,sans-serif;background:#f7f5ee;color:#172b4d;border-top:1px solid #cbd2ce}.app-legal>a{display:inline-flex;gap:8px;align-items:center;min-height:44px}@media(max-width:900px){.app-legal{margin-left:0;padding:20px}}
+
+/* The hosted Studio demo shares the website family identity. Native builds are versioned separately. */
+html[data-pencil-theme="studio"] {
+ --brand-font:"Commissioner","Segoe UI",Arial,sans-serif; --lazo-font:var(--brand-font);
+ --studio-canvas:#f7f5ee; --studio-paper:#fffef9; --studio-sidebar:#efeee7;
+ --studio-text:#172b4d; --studio-muted:#526171; --studio-line:#cbd2ce; --studio-control:#82928d;
+ --studio-action:#267057; --studio-action-text:#fffef9; --studio-highlight:#267057;
+ --studio-highlight-soft:#e9efea; --studio-wash:#e9efea; --studio-hover:#e0ece5;
+}
+html[data-pencil-theme="studio"].dark {
+ --studio-canvas:#17201f; --studio-paper:#202d2a; --studio-sidebar:#1b2824;
+ --studio-text:#f7f5ee; --studio-muted:#bdc9c2; --studio-line:#52665b; --studio-control:#849b8e;
+ --studio-action:#9bd7b5; --studio-action-text:#17201f; --studio-highlight:#9bd7b5;
+ --studio-highlight-soft:#2b4036; --studio-wash:#2b4036; --studio-hover:#30483b;
+}
+html[data-pencil-theme="studio"] .pencil-web-footer { font-family:var(--brand-font); }
