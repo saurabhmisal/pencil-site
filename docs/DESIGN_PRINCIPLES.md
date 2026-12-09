@@ -70,8 +70,25 @@ Use the existing character artwork. Outcome labels stay readable during animatio
 
 Prepared for review. Retain Commissioner and the approved palette. Use medium headings, regular body text and generous line spacing. Align family header marks at 36px and keep a 1200px reading frame on wide screens.
 
-Give the Lazo character a full 800×600 display on desktop. Reflow input and output labels below it on narrow screens. Preserve the complete 4:3 scene, stable geometry and the existing motion safeguards. Product links should be easy to find without oversized cards competing with the lead message.
+Give the Lazo scene an 800px-wide display on desktop and preserve its natural aspect ratio. Reflow input and output labels below it on narrow screens. Preserve the complete 4:3 scene, stable geometry and the existing motion safeguards. Product links should be easy to find without oversized cards competing with the lead message.
 
 The Power Chords cover uses a 1600×572 frame for the poster, canvas and responsive layout. Use contain and no height cap. Workflow diagrams span the content width, with a full-size diagram link for small screens. Keep their illustrated-workflow label.
 
 Lead Pencil with its actual workspace. Preserve screenshots and demo behaviour. Keep unsigned-preview notices visible near download actions and place the detailed installation steps in a labelled disclosure.
+
+The current character scene is 800 × 710. Keep eight input labels and eight output labels, with equal row heights. Scale accessories with the avatar and anchor all devices to the tabletop. Keep the original outfit palette and the ivory/sage scene backdrop.
+
+## Homepage clarity refinement · 24 November 2026
+
+This supersedes the earlier large-scene composition. Lead with what the tools help people do and name each tool's job before the illustration in reading order. Keep “You, but amplified!” unchanged. Explain the user-directed handoff clearly, without promising an automatic connection.
+
+The approved static portrait supports the message at a maximum of 280px wide on desktop and 220px on phones, retaining its exact asset and natural proportions. Only the input/output tokens move. Keep the full eight-input/eight-output lists available in a collapsed, keyboard-accessible disclosure. On phones, put tool choice before the illustration. Preserve three main sections, fewer than 250 words, shared signup, preview labelling, analytics choices and legal links.
+
+
+## PhotoCraft reference direction · 10 December 2026
+
+This supersedes earlier website palette and composition guidance above. Use https://getartcraft.com/apps/photocraft as the shared website reference, with a roughly 10% Lazo variation. The reference informs the visual system rather than supplying product content or branding.
+
+Use a warm grey canvas, near-black text, fine borders, numbered section labels, compact navigation, centered display headings and framed product imagery. Keep the authentic Lazo and product marks, emerald actions, self-hosted Commissioner and existing illustrations. Prefer square geometry with 4px control corners. Follow the operating system colour scheme with readable semantic tokens. Keep reduced-motion support and accessible control sizes.
+
+The canonical shared implementation remains src/family-theme.css. Load it after product layout CSS and export the identical file through build:family. Native apps and the isolated Pencil Studio demo retain their current release interfaces. See [the rollout and validation status](THEME_ROLLOUT_20261210.md). Publication requires completed visual checks and the applicable repository approval rules.
