@@ -19,7 +19,8 @@ def allowed(name):
     parts = Path(name).parts
     if any(part.startswith(".") for part in parts):
         return False
-    return (name in ROOT_FILES or name in APP_NOTICES
+    return (name in {"assets/fonts/oswald-OFL.txt", "assets/fonts/jetbrains-mono-OFL.txt"}
+            or name in ROOT_FILES or name in APP_NOTICES
             or (parts[0] == "assets" and Path(name).suffix in ASSET_EXTENSIONS)
             or (name.startswith("app/assets/") and Path(name).suffix in ASSET_EXTENSIONS)
             or (name.startswith("app/licenses/") and Path(name).suffix == ".txt")

@@ -32,22 +32,20 @@ assert 'https://accounts.lazo.tools/signup?product=pencil' in page.links
 assert not any(urlsplit(link).path.endswith(('.zip', '.dmg')) for link in page.links)
 release = json.loads((root / 'release.json').read_text())
 assert release['version'] in html and f"Build {release['buildNumber']}" in html
-assert 'Unsigned preview' in html and 'separate app' in html
+assert 'Unsigned preview' in html
 assert 'Everyday' not in html and 'Saurabh' not in html
-for name in ('capture', 'context', 'next-step'):
+for name in ('dashboard', 'calendar', 'journal', 'context'):
+    assert f'data-screen="{name}"' in html
     assert (root / 'assets/screenshots' / f'{name}.jpg').stat().st_size > 10000
 print('Verified local links, screenshot assets, release identity and signup gate.')
 
 # Every on-page navigation target resolves, including the current preview details.
 assert all(target in page.ids for target in page.anchors)
 next_section = html.split('id="next"', 1)[1].split('</section>', 1)[0]
-assert '<details' in next_section and '<details open' not in next_section
-assert 'IN THE LATEST PREVIEW' in next_section
-for label in ('Dashboard', 'Calendar', 'Journal', 'Conversations &amp; memory'):
-    assert f'<dt>{label}</dt>' in next_section
-assert 'unsigned preview' in next_section
-assert 'local model' in next_section
-assert 'Choose shared-memory storage' in next_section
+assert 'IN THE MAC PREVIEW' in next_section
+for text in ('A clear starting point', 'Time for the next step', 'A place to reflect', 'Context that carries forward'):
+    assert text + '</dt>' in next_section
+assert 'local model' in next_section and 'shared-memory folder' in next_section
 assert 'current download remains unchanged' not in html
 assert not any(term in html for term in ('0.9.4 available', 'Download 0.9', 'Developer ID signed', 'notarized app'))
 assert release['developerIDSigned'] is False

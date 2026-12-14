@@ -1,25 +1,28 @@
-/* Pencil hosted workspace: quiet ivory canvas, navy reading text, green actions. */
-:root { --background:#f7f5ee; --foreground:#172b4d; --primary:#267057; --primary-foreground:#fffef9; --secondary:#e9efea; --accent:#e0ece5; --muted:#526171; --border:#cbd2ce; --sidebar:#efeee7; --green:#267057; }
-:root.dark { --background:#17201f; --foreground:#f7f5ee; --primary:#9bd7b5; --primary-foreground:#17201f; --secondary:#202d2a; --accent:#2b4036; --muted:#bdc9c2; --border:#52665b; --sidebar:#202d2a; --green:#9bd7b5; }
+/* Pencil hosted workspace: cream paper, ink and orange accents. */
+:root { --background:#fcf4e9; --foreground:#090908; --primary:#a83600; --primary-foreground:#fffaf2; --secondary:#ffead9; --accent:#ffddbf; --muted:#514c46; --border:#c9bfb1; --sidebar:#f4e9dc; --green:#a83600; }
+:root.dark { --background:#141310; --foreground:#fcf4e9; --primary:#ff995f; --primary-foreground:#141310; --secondary:#211f1a; --accent:#462a19; --muted:#d5cdc1; --border:#645e56; --sidebar:#211f1a; --green:#ff995f; }
 body #root { font:16px/1.6 var(--brand-font); }
 body #root .text-xs { font-size:13px; line-height:1.5; }
 body #root .text-sm { font-size:15px; line-height:1.6; }
 body #root :is(input,textarea,select) { font-size:16px; }
 
-.app-legal{margin-left:238px;padding:20px 28px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;font:400 14px/1.6 Commissioner,sans-serif;background:#f7f5ee;color:#172b4d;border-top:1px solid #cbd2ce}.app-legal>a{display:inline-flex;gap:8px;align-items:center;min-height:44px}@media(max-width:900px){.app-legal{margin-left:0;padding:20px}}
+.app-legal{margin-left:238px;padding:20px 28px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;font:400 14px/1.6 var(--brand-mono);background:#fcf4e9;color:#090908;border-top:1px solid #c9bfb1}.app-legal>a{display:inline-flex;gap:8px;align-items:center;min-height:44px}@media(max-width:900px){.app-legal{margin-left:0;padding:20px}}
 
 /* The hosted Studio demo shares the website family identity. Native builds are versioned separately. */
 html[data-pencil-theme="studio"] {
- --brand-font:"Commissioner","Segoe UI",Arial,sans-serif; --lazo-font:var(--brand-font);
- --studio-canvas:#f7f5ee; --studio-paper:#fffef9; --studio-sidebar:#efeee7;
- --studio-text:#172b4d; --studio-muted:#526171; --studio-line:#cbd2ce; --studio-control:#82928d;
- --studio-action:#267057; --studio-action-text:#fffef9; --studio-highlight:#267057;
- --studio-highlight-soft:#e9efea; --studio-wash:#e9efea; --studio-hover:#e0ece5;
+ --brand-font:var(--brand-mono); --lazo-font:var(--brand-font);
+ --studio-canvas:#fcf4e9; --studio-paper:#fffaf2; --studio-sidebar:#f4e9dc;
+ --studio-text:#090908; --studio-muted:#514c46; --studio-line:#c9bfb1; --studio-control:#82786a;
+ --studio-action:#a83600; --studio-action-text:#fffaf2; --studio-highlight:#a83600;
+ --studio-highlight-soft:#ffead9; --studio-wash:#ffead9; --studio-hover:#ffddbf;
 }
 html[data-pencil-theme="studio"].dark {
- --studio-canvas:#17201f; --studio-paper:#202d2a; --studio-sidebar:#1b2824;
- --studio-text:#f7f5ee; --studio-muted:#bdc9c2; --studio-line:#52665b; --studio-control:#849b8e;
- --studio-action:#9bd7b5; --studio-action-text:#17201f; --studio-highlight:#9bd7b5;
- --studio-highlight-soft:#2b4036; --studio-wash:#2b4036; --studio-hover:#30483b;
+ --studio-canvas:#141310; --studio-paper:#211f1a; --studio-sidebar:#191813;
+ --studio-text:#fcf4e9; --studio-muted:#d5cdc1; --studio-line:#645e56; --studio-control:#ab9f91;
+ --studio-action:#ff995f; --studio-action-text:#141310; --studio-highlight:#ff995f;
+ --studio-highlight-soft:#462a19; --studio-wash:#462a19; --studio-hover:#56311c;
 }
 html[data-pencil-theme="studio"] .pencil-web-footer { font-family:var(--brand-font); }
+
+html[data-pencil-theme="studio"] #root h1 {font-family:var(--brand-display);font-weight:700;letter-spacing:-.02em}
+html[data-pencil-theme="studio"] #root :is(input,select,textarea,button) {font-family:var(--brand-mono)}
