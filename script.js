@@ -1,8 +1,8 @@
 const screens={
- dashboard:{description:'See what needs you, what’s next and where you left off.',alt:'Pencil Studio dashboard with tasks, recent conversations and upcoming commitments in a sample workspace.'},
- calendar:{description:'Make room for focused work alongside the rest of your day.',alt:'Pencil Studio calendar showing sample meetings, focus sessions and an agenda.'},
- journal:{description:'Keep a daily thread of thoughts, progress and open loops.',alt:'Pencil Studio daily journal with sample entries and a daily recap.'},
- context:{description:'Return to the notes and decisions behind your next step.',alt:'Pencil Studio connected context with source-linked notes and decisions in a sample workspace.'}
+ dashboard:{description:'Check upcoming deadlines and reopen a recent conversation.',alt:'Pencil Studio dashboard with tasks, recent conversations and upcoming commitments in a sample workspace.'},
+ calendar:{description:'See your meetings and focus sessions together in the agenda.',alt:'Pencil Studio calendar showing sample meetings, focus sessions and an agenda.'},
+ journal:{description:'Read your daily recap and pick out what to carry into tomorrow.',alt:'Pencil Studio daily journal with sample entries and a daily recap.'},
+ context:{description:'Open a linked note to check where a decision came from.',alt:'Pencil Studio connected context with source-linked notes and decisions in a sample workspace.'}
 };
 const tabs=[...document.querySelectorAll('[data-screen]')];
 function select(tab){
@@ -93,3 +93,32 @@ viewport.addEventListener('touchend', event => {
   if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(end.clientY - startTouch.clientY)) showScreen(dx < 0 ? 1 : -1);
   startTouch = null;
 }, {passive:true});
+// Leave all icons in place on older browsers and when reduced motion is enabled.
+;(() => {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in-view');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: 0.35});
+  document.querySelectorAll('.spot').forEach(node => observer.observe(node));
+})();
+// Replay only on request. Motion preference changes take effect without a reload.
+;(() => {
+  const scene = document.querySelector('.story-art');
+  if (!scene || !window.matchMedia || !scene.getAnimations) return;
+  const replay = scene.querySelector('[data-replay]');
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function sync() { replay.hidden = preference.matches; }
+  sync();
+  preference.addEventListener?.('change', sync);
+  replay.addEventListener('click', () => {
+    if (preference.matches) return;
+    for (const animation of scene.getAnimations({subtree:true})) {
+      animation.currentTime = 0;
+      animation.play();
+    }
+  });
+})();
