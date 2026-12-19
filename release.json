@@ -1,10 +1,10 @@
 {
   "product": "pencil",
-  "version": "0.9.3",
-  "buildNumber": 8,
+  "version": "0.9.5",
+  "buildNumber": 9,
   "platform": "mac-arm64",
-  "sourceCommit": "ba32e39bdd2e81b080a5a69fe3c57377e7cc943a",
-  "sha256": "23c9d48545d0a39e421830f8f5519aa34a4b648e58ef55879d804d5884073d5f",
+  "sourceCommit": "16fff0f9fa00933ed8ef0e57f1cb50aafd42d094",
+  "sha256": "5d5efdd4ac51fe297bc2af216e7c0d6c2cfe59844af98526327f247155cdaebc",
   "download": "https://accounts.lazo.tools/signup?product=pencil",
   "developerIDSigned": false,
   "unsignedPreview": true

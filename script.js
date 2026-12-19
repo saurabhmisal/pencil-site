@@ -122,3 +122,7 @@ viewport.addEventListener('touchend', event => {
     }
   });
 })();
+
+;document.querySelectorAll('[data-help]').forEach(link=>link.addEventListener('click',()=>{
+ window.lazoAnalytics?.trackEvent?.('help_open',{product:'pencil',method:link.dataset.help});
+}));

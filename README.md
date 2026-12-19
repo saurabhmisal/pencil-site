@@ -11,7 +11,7 @@ Public website and browser demo for [pencil.lazo.tools](https://pencil.lazo.tool
 
 **Native Pencil installers are not publicly served from this repository.** Signup, email verification, product entitlements and access-controlled binary delivery are handled by the separate private `saurabhmisal/lazo-access` service. Do not restore or publish the historical `downloads/Pencil_Local_Edition.zip` in this public static repository: that would bypass the intended private-download flow. The browser demo is not a substitute for the current Mac build.
 
-The current landing page identifies Pencil for Mac 0.9.3 (Build 7), an unsigned preview. Release identities and actual availability must be checked against the separate access service, not inferred from this public website or the current Pencil source `package.json`. A signed/notarized installation is **not** claimed merely because a release is downloadable; the release channel and installation limitations must be shown on the protected account page.
+The current landing page identifies Pencil for Mac 0.9.5 (Build 9), an unsigned preview. Release identities and actual availability must be checked against the separate access service, not inferred from this public website or the current Pencil source `package.json`. A signed/notarized installation is **not** claimed merely because a release is downloadable; the release channel and installation limitations must be shown on the protected account page.
 
 ## Development and deployment
 
