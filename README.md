@@ -15,6 +15,8 @@ The current landing page identifies Pencil for Mac 0.9.5 (Build 9), an unsigned 
 
 ## Development and deployment
 
+Run `npm ci`, `npm run build` and `npm test` to check a fresh checkout. The default build includes the public Lazo Discord help page and support email. Set `LAZO_DISCORD_URL` or `LAZO_SUPPORT_EMAIL` to an empty string to omit that contact. The Discord button always routes through Lazo’s help page. The raw invite stays out of the published HTML.
+
 Private desktop application source, tests and migration work are maintained in `saurabhmisal/pencil-workspace`. This public repository contains only static website code, a separately generated browser app/demo and its third-party notices. Never commit customer notes, credentials, installers, private source archives or production environment files here.
 
 Deploy from this checkout using `npx --yes firebase-tools@15.36.0 deploy --only hosting --project lazo-pencil-site`. The predeploy step runs `python3 scripts/prepare-hosting.py` to copy an explicit allowlist of static assets into ignored `.firebase-dist/`; repository configuration, documentation, private sources and native installers are excluded. Firebase billing is disabled. Do not enable paid services for this website.

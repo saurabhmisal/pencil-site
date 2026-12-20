@@ -47,11 +47,12 @@ for name in files:
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / name, target)
     if name == 'index.html':
-        invite=os.getenv('LAZO_DISCORD_URL','')
-        mail=os.getenv('LAZO_SUPPORT_EMAIL','')
+        # Link to the public help page without embedding the raw invite.
+        invite = os.getenv('LAZO_DISCORD_URL')
+        mail = os.getenv('LAZO_SUPPORT_EMAIL', 'connect@lazo.tools')
         links=[]
-        if invite:
-            if not re.fullmatch(r'https://(?:discord[.]gg/|discord[.]com/invite/)[a-zA-Z0-9_-]+',invite):
+        if invite != '':
+            if invite is not None and not re.fullmatch(r'https://(?:discord[.]gg/|discord[.]com/invite/)[a-zA-Z0-9_-]+',invite):
                 raise ValueError('Invalid Discord invite')
             links.append(f'<a data-help="discord" href="https://lazo.tools/discord/">Join Lazo on Discord</a>')
         if mail:
