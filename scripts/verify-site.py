@@ -43,8 +43,10 @@ print('Verified local links, screenshot assets, release identity and signup gate
 assert all(target in page.ids for target in page.anchors)
 next_section = html.split('id="next"', 1)[1].split('</section>', 1)[0]
 assert 'IN THE MAC PREVIEW' in next_section
-for text in ('A clear starting point', 'Time for the next step', 'A place to reflect', 'Context that carries forward'):
-    assert text + '</dt>' in next_section
+for text in ('Start with what’s due', 'Make time for the work', 'Write down what changed', 'Trace a decision'):
+    assert text + '</summary>' in next_section, text
+assert 'without AI' in next_section
+assert 'No account' in html or 'don’t need an account' in html
 assert 'local model' in next_section and 'shared-memory folder' in next_section
 assert 'current download remains unchanged' not in html
 assert not any(term in html for term in ('0.9.4 available', 'Download 0.9', 'Developer ID signed', 'notarized app'))

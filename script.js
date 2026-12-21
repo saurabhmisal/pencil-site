@@ -1,8 +1,8 @@
 const screens={
- dashboard:{description:'Check upcoming deadlines and reopen a recent conversation.',alt:'Pencil Studio dashboard with tasks, recent conversations and upcoming commitments in a sample workspace.'},
- calendar:{description:'See your meetings and focus sessions together in the agenda.',alt:'Pencil Studio calendar showing sample meetings, focus sessions and an agenda.'},
- journal:{description:'Read your daily recap and pick out what to carry into tomorrow.',alt:'Pencil Studio daily journal with sample entries and a daily recap.'},
- context:{description:'Open a linked note to check where a decision came from.',alt:'Pencil Studio connected context with source-linked notes and decisions in a sample workspace.'}
+ dashboard:{description:'Start here to see what is due next and reopen an earlier conversation.',alt:'Pencil Studio dashboard with tasks, recent conversations and upcoming commitments in a sample workspace.'},
+ calendar:{description:'Find a meeting, then look for a free half hour on the same day.',alt:'Pencil Studio calendar showing sample meetings, focus sessions and an agenda.'},
+ journal:{description:'Read the day’s notes and choose one thing to finish tomorrow.',alt:'Pencil Studio daily journal with sample entries and a daily recap.'},
+ context:{description:'Look for the note that explains why a decision was made.',alt:'Pencil Studio connected context with source-linked notes and decisions in a sample workspace.'}
 };
 const tabs=[...document.querySelectorAll('[data-screen]')];
 function select(tab){
