@@ -44,3 +44,16 @@ test('public app is standalone and linked from the landing page',()=>{
   assert.doesNotMatch(html,/\/Users\/|@gmail\.com|workspace-key\.json/i);
   assert.match(html,/changes reset on reload/);
 });
+
+test('Pencil ships readable feature disclosures and self-hosted Work Sans', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const read = path => readFile(new URL('../' + path, import.meta.url));
+  const page = String(await read('index.html'));
+  assert.equal(page.match(/<details open><summary>/g)?.length, 4);
+  assert.match(page, /aria-controls="pencil-features"/);
+  for (const subset of ['latin', 'latin-ext']) {
+    const font = 'assets/fonts/work-sans-' + subset + '.woff2';
+    assert.ok(String(await read('brand-type.css')).includes(font));
+    assert.equal((await read(font)).subarray(0, 4).toString(), 'wOF2');
+  }
+});

@@ -487,3 +487,84 @@ html[data-brand=account] body :is(.selected-workflow-note,.selected-workflow,.de
 html[data-brand=account] .selected-workflow-note {overflow-wrap:anywhere}
 html[data-brand=account] .selected-workflow>img {filter:grayscale(1) contrast(1.28)}
 html[data-brand=account] .dev-banner {font:500 13px/1.6 var(--brand-mono);border-radius:5px}
+
+/* Pencil website. Use the Lazo reading scale without changing the illustration or palette. */
+html[data-brand=pencil] body#top {font:var(--reading);letter-spacing:normal}
+#top :is(.wrap,.foot-inner) {width:var(--measure);max-width:none;padding-inline:0;margin-inline:auto}
+#top .header.wrap {min-height:72px;padding-block:10px;gap:24px}
+#top .header .brand {font:var(--subheading);gap:10px;letter-spacing:normal;text-transform:none}
+#top .header .brand img {width:36px;height:36px}
+#top .header nav a {font:400 15px/20px var(--brand-font);letter-spacing:normal;min-height:44px}
+#top :is(.button,.header-cta,.text-link,.feature-open) {font:var(--control);letter-spacing:normal;min-height:44px}
+#top :is(h1,h2,h3,.button,.text-link,.header-cta,.feature-open,.story-art strong) {
+  text-transform:none;letter-spacing:normal;-webkit-text-stroke:0;
+}
+#top :is(p,details) {text-wrap:pretty;letter-spacing:normal}
+body#top .story-hero.hero.wrap {padding-block:var(--section-space);gap:40px;text-align:left}
+body#top .story-hero.hero .story-copy {text-align:left}
+body#top .story-hero.hero .story-copy :is(.hero-actions,.eyebrow,.release-note) {justify-content:flex-start}
+body#top .story-hero.hero .story-copy h1 {
+  font:var(--page-title);font-size:clamp(40px,5vw,52px);line-height:1.25;
+  margin:12px 0 0;max-width:none;letter-spacing:normal;text-wrap:balance;
+}
+body#top .story-hero.hero .story-copy h1 em {
+  font:inherit;letter-spacing:normal;display:inline-block;color:var(--ink);
+  background:var(--orange);padding:0 .22em;line-height:1.16;margin:.06em 0 0;white-space:normal;
+  transform:none;clip-path:polygon(2% 0,100% 0,98% 100%,0 100%);
+}
+body#top .story-hero.hero .story-copy h1 em::before {content:none}
+body#top .story-hero.hero .story-copy .intro {font:var(--lead);max-width:48ch;margin:16px 0 0}
+body#top .story-hero.hero .story-copy .hero-actions {gap:8px 24px;margin-top:24px}
+#top .story-copy .release-note {font:var(--secondary);margin-top:16px}
+#top .story-art li strong {font:600 17px/24px var(--brand-font)}
+#top .story-art li p {font:var(--secondary);margin-top:4px}
+#top :is(.preview,.next-preview,.start).wrap {padding-block:var(--section-space)}
+#top .wrap h2 {font:var(--section-title);margin:8px 0 0}
+#top .wrap .eyebrow {font:600 13px/18px var(--brand-font);letter-spacing:1px;margin:0}
+#top .section-heading {gap:16px 40px;margin-bottom:24px}
+#top :is(.section-heading>p,.preview-note,.start p:not(.eyebrow),.development-status,#screen-description) {font:var(--reading)}
+#top .screen-tabs {gap:10px}
+#top .screen-tabs button {min-height:54px;padding:12px 8px;gap:8px}
+#top .screen-tabs button span {font:500 16px/22px var(--brand-font);text-transform:none;letter-spacing:normal}
+#top .feature-controls {display:flex;justify-content:flex-end;margin:-8px 0 12px}
+#top .feature-controls button {
+  font:var(--control);min-height:44px;color:var(--orange-text);background:none;border:0;padding:0;cursor:pointer;
+}
+#top .feature-controls button:hover {text-decoration:underline}
+#top .feature-grid {grid-template-columns:1fr;gap:12px}
+#top .feature-grid details {border:1px solid var(--brand-line);border-radius:6px;background:var(--brand-panel)}
+#top .feature-grid summary {
+  display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:14px 16px;
+  font:500 17px/24px var(--brand-font);border-radius:6px;
+}
+#top summary::-webkit-details-marker {display:none}
+#top .feature-grid summary:hover {background:var(--brand-tint)}
+#top .feature-grid summary::before {
+  content:"";width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;
+  margin:0 4px;transform:rotate(-45deg);
+}
+#top .feature-grid details[open] summary::before {transform:rotate(45deg);color:var(--orange-text)}
+#top .feature-grid details>div {padding:16px 44px;border-top:1px solid var(--brand-line)}
+#top .feature-grid .feature-open {display:flex;align-items:center;width:fit-content;margin-top:4px}
+#top .start .release-note,#top .start .mail-note,#top .story-footer :is(p,a) {font:var(--secondary)}
+@media (max-width:960px) {
+  #top .header.wrap {gap:12px}
+  #top .header nav {gap:14px}
+  body#top .story-hero.hero.wrap {grid-template-columns:minmax(0,1fr);gap:32px}
+  #top .story-hero .story-art {width:100%;max-width:600px;margin:0;justify-self:start}
+}
+@media (max-width:760px) {
+  #top .header.wrap {min-height:64px;gap:10px}
+  #top .header .header-cta {padding-inline:12px;font-size:14px}
+  #top .screen-tabs {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #top .screen-tabs button span {font-size:15px}
+  #top .feature-grid summary {padding:12px;gap:8px;font-size:16px}
+  #top .feature-grid details>div {padding:14px 16px}
+  body#top .story-hero.hero .story-copy h1 {font-size:clamp(27px,8.7vw,40px)}
+  body#top .story-hero.hero .story-copy .hero-actions {column-gap:16px}
+}
+@media (max-width:430px) {
+  #top .screen-tabs button {flex-direction:column}
+  #top .header .brand {gap:6px;font-size:18px}
+  #top .header.wrap {gap:6px}
+}

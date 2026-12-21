@@ -126,3 +126,19 @@ viewport.addEventListener('touchend', event => {
 ;document.querySelectorAll('[data-help]').forEach(link=>link.addEventListener('click',()=>{
  window.lazoAnalytics?.trackEvent?.('help_open',{product:'pencil',method:link.dataset.help});
 }));
+
+// Individual feature rows also work before the script loads.
+const featureButton = document.querySelector('.feature-controls button');
+const features = [...document.querySelectorAll('#pencil-features details')];
+if (featureButton && features.length) {
+  const allOpen = () => features.every(row => row.open);
+  const update = () => { featureButton.textContent = allOpen() ? 'Collapse all' : 'Expand all'; };
+  featureButton.hidden = false;
+  featureButton.addEventListener('click', () => {
+    const open = !allOpen();
+    for (const row of features) row.open = open;
+    update();
+  });
+  for (const row of features) row.addEventListener('toggle', update);
+  update();
+}
