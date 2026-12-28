@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / ".firebase-dist"
 ROOT_FILES = {
     "index.html", "styles.css", "script.js", "analytics.js", "icon.svg",
-    "brand-type.css", "brand-theme.css", "app-brand.css", "family-consent.css", "release.json",
+    "brand-type.css", "brand-theme.css", "app-brand.css", "family-consent.css", "release.json", "windows.html", "windows-release.json",
 }
 ASSET_EXTENSIONS = {".woff2", ".woff", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico"}
 APP_NOTICES = {"app/THIRD_PARTY_NOTICES.txt", "app/index.html", "app/legacy.html"}

@@ -1,0 +1,15 @@
+{
+  "product": "pencil",
+  "version": "0.9.10",
+  "buildNumber": 19,
+  "platform": "win-x64",
+  "status": "built-pending-windows-qualification-and-signing",
+  "publicDownloadAvailable": false,
+  "publisherSigned": false,
+  "windowsQualified": false,
+  "localChecksPassed": 37,
+  "localReleaseGatesPassed": 8,
+  "mappedMacCapabilityGroups": 62,
+  "artifactSha256": "2e5a3499b3dd4531db573d77b051c2150777f073c7610770d6e9e1c46e8a020b",
+  "artifactBytes": 138881609
+}
