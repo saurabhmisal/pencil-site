@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / ".firebase-dist"
 ROOT_FILES = {
     "index.html", "styles.css", "script.js", "analytics.js", "icon.svg",
-    "brand-type.css", "brand-theme.css", "app-brand.css", "family-consent.css", "release.json", "windows.html", "windows-release.json",
+    "brand-type.css", "brand-theme.css", "app-brand.css", "family-consent.css", "release.json", "windows.html", "windows-release.json", "platform-downloads.css",
 }
 ASSET_EXTENSIONS = {".woff2", ".woff", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico"}
 APP_NOTICES = {"app/THIRD_PARTY_NOTICES.txt", "app/index.html", "app/legacy.html"}
@@ -24,7 +24,7 @@ def allowed(name):
             or (parts[0] == "assets" and Path(name).suffix in ASSET_EXTENSIONS)
             or (name.startswith("app/assets/") and Path(name).suffix in ASSET_EXTENSIONS)
             or (name.startswith("app/licenses/") and Path(name).suffix == ".txt")
-            or name == "downloads/START_HERE.txt")
+            or name in {"downloads/START_HERE.txt", "assets/platforms/LICENSE.txt"})
 
 tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
 files = sorted(name for name in tracked if name and allowed(name))
