@@ -105,24 +105,6 @@ viewport.addEventListener('touchend', event => {
   }, {threshold: 0.35});
   document.querySelectorAll('.spot').forEach(node => observer.observe(node));
 })();
-// Replay only on request. Motion preference changes take effect without a reload.
-;(() => {
-  const scene = document.querySelector('.story-art');
-  if (!scene || !window.matchMedia || !scene.getAnimations) return;
-  const replay = scene.querySelector('[data-replay]');
-  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function sync() { replay.hidden = preference.matches; }
-  sync();
-  preference.addEventListener?.('change', sync);
-  replay.addEventListener('click', () => {
-    if (preference.matches) return;
-    for (const animation of scene.getAnimations({subtree:true})) {
-      animation.currentTime = 0;
-      animation.play();
-    }
-  });
-})();
-
 ;document.querySelectorAll('[data-help]').forEach(link=>link.addEventListener('click',()=>{
  window.lazoAnalytics?.trackEvent?.('help_open',{product:'pencil',method:link.dataset.help});
 }));

@@ -2,8 +2,8 @@
 :root { --background:#fcf4e9; --foreground:#090908; --primary:#a83600; --primary-foreground:#fffaf2; --secondary:#ffead9; --accent:#ffddbf; --muted:#514c46; --border:#c9bfb1; --sidebar:#f4e9dc; --green:#a83600; }
 :root.dark { --background:#141310; --foreground:#fcf4e9; --primary:#ff995f; --primary-foreground:#141310; --secondary:#211f1a; --accent:#462a19; --muted:#d5cdc1; --border:#645e56; --sidebar:#211f1a; --green:#ff995f; }
 body #root { font:var(--reading); }
-body #root .text-xs { font-size:13px; line-height:1.5; }
-body #root .text-sm { font-size:15px; line-height:1.6; }
+body #root .text-xs { font-size:14px; line-height:1.5; }
+body #root .text-sm { font-size:16px; line-height:1.6; }
 body #root :is(input,textarea,select) { font-size:16px; }
 
 .app-legal{margin-left:238px;padding:20px 28px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;font:400 14px/1.6 var(--brand-mono);background:#fcf4e9;color:#090908;border-top:1px solid #c9bfb1}.app-legal>a{display:inline-flex;gap:8px;align-items:center;min-height:44px}@media(max-width:900px){.app-legal{margin-left:0;padding:20px}}
@@ -32,3 +32,26 @@ html[data-pencil-theme="studio"] .pencil-theme-studio {
   font: 400 14px/22px var(--brand-font);
   letter-spacing: normal;
 }
+
+/* Shared hosted-workspace targets; keep icon drawings at their original size. */
+html[data-pencil-theme="studio"] #root :is(button,summary,select,input:not([type=checkbox]):not([type=radio])) {min-height:44px}
+html[data-pencil-theme="studio"] #root button:has(>svg:only-child) {min-width:44px}
+html[data-pencil-theme="studio"] #root :is(.cal-event,.cal-event.compact) {min-height:44px;line-height:1.5}
+html[data-pencil-theme="studio"] #root .cal-event :is(time,small) {font-size:14px}
+html[data-pencil-theme="studio"] #root .cal-month {min-width:700px}
+html[data-pencil-theme="studio"] #root .cal-grid-scroll {overflow:auto}
+html[data-pencil-theme="studio"] #root .merged-demo-banner {flex-wrap:wrap;line-height:1.5}
+html[data-pencil-theme="studio"] #root .sidebar :is(.sidebar-menu-row .nav-item,.sidebar-reorder-heading>.sidebar-section-toggle) {min-height:44px;font-size:14px!important}
+html[data-pencil-theme="studio"] #root .topbar {height:auto;min-height:56px}
+/* Compact desktop rules must leave a full target, too. */
+html[data-pencil-theme="studio"] #root :is(button,summary,select,input:not([type=checkbox]):not([type=radio])) {min-height:44px!important}
+html[data-pencil-theme="studio"] #root button:has(>svg:only-child) {min-width:44px!important}
+html[data-pencil-theme="studio"] #root .cal-day-number {width:44px;height:44px}
+html[data-pencil-theme="studio"] #root .merged-section-heading>button {color:var(--primary)!important}
+html[data-pencil-theme="studio"] #root .dashboard-calendar-coverage summary {color:var(--primary)}
+html[data-pencil-theme="studio"] #root .check-step.complete {background:var(--studio-action);border-color:var(--studio-action);color:var(--studio-action-text)}
+html[data-pencil-theme="studio"] #root :is(.reference-checklist-row,.reference-timeline>button) {color:var(--foreground)}
+html[data-pencil-theme="studio"] #root .reference-checklist footer button {color:var(--muted)}
+
+html[data-pencil-theme=studio] #root :is(.reference-checklist-row,.reference-timeline>button) {color:var(--foreground)!important}
+html[data-pencil-theme=studio] #root .reference-checklist footer button {color:var(--muted)!important}

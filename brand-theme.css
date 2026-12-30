@@ -587,3 +587,12 @@ body#top .story-hero.hero .story-copy .hero-actions {gap:8px 24px;margin-top:24p
   #top .header .brand {gap:6px;font-size:18px}
   #top .header.wrap {gap:6px}
 }
+
+/* Supporting information uses the same readable scale as the main page. */
+html[data-brand=pencil] .story-art figcaption>span,
+html[data-brand=pencil] :is(.platform-release-label,.platform-download-footnote),
+html[data-brand=pencil] footer :is(strong,a) {font-size:14px;line-height:1.6}
+
+html[data-brand=pencil] .site-footer :is(strong,a),html[data-brand=pencil] .footer :is(strong,a) {font-size:14px;line-height:1.6}
+
+html[data-brand=pencil] body#top .story-footer :is(strong,a) {font-size:14px;line-height:1.6}
