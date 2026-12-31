@@ -1,19 +1,19 @@
 {
   "product": "pencil",
-  "version": "0.9.10",
-  "buildNumber": 19,
+  "version": "0.9.11",
+  "buildNumber": 20,
   "platform": "win-x64",
   "status": "unsigned-test-available-through-protected-downloads",
   "publicDownloadAvailable": false,
   "publisherSigned": false,
   "windowsQualified": false,
-  "localChecksPassed": 37,
+  "localChecksPassed": 42,
   "localReleaseGatesPassed": 8,
   "mappedMacCapabilityGroups": 62,
-  "artifactSha256": "2e5a3499b3dd4531db573d77b051c2150777f073c7610770d6e9e1c46e8a020b",
-  "artifactBytes": 138881609,
+  "artifactSha256": "056ee4c6dd2d399dd01bbf98fb8f0178206410d770fdc96230bf84ebfb1e0ac1",
+  "artifactBytes": 138835642,
   "protectedDownloadAvailable": true,
   "protectedDownloadUrl": "https://accounts.lazo.tools/download?product=pencil&platform=win-x64",
   "releaseKind": "test",
-  "releaseId": "pencil-windows-test-0-9-10-build-19-2e5a3499"
+  "releaseId": "pencil-windows-test-0-9-11-build-20-056ee4c6"
 }
