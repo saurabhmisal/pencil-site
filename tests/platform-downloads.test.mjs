@@ -41,6 +41,9 @@ test('platform cards expose verified availability and accurately label the unsig
   assert.equal(release.publicDownloadAvailable, false);
   assert.equal(release.publisherSigned, false);
   assert.equal(release.windowsQualified, false);
-  assert.equal(release.artifactSha256, '2e5a3499b3dd4531db573d77b051c2150777f073c7610770d6e9e1c46e8a020b');
+  assert.equal(release.artifactSha256, '056ee4c6dd2d399dd01bbf98fb8f0178206410d770fdc96230bf84ebfb1e0ac1');
+  assert.equal(release.version, '0.9.11');
+  assert.equal(release.buildNumber, 20);
+  assert.equal(release.localChecksPassed, 42);
   window.close();
 });
