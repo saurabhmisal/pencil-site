@@ -1,6 +1,6 @@
 {
   "product": "pencil",
-  "version": "0.9.10",
+  "version": "0.9.11",
   "buildNumber": 19,
   "platform": "win-x64",
   "status": "unsigned-test-available-through-protected-downloads",
