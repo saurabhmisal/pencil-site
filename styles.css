@@ -304,3 +304,5 @@ body#top :is(.story-footer, .start) a[data-help="discord"]:hover { background: b
   body#top .story-footer a[data-help="discord"]::before { width: 18px; }
   body#top .story-footer a[data-help="discord"]::after { font-size: 16px; }
 }
+
+.story-hero>.value-demo{align-self:center}.menu-toggle,.viewer-controls button,.viewer-close{min-width:44px;min-height:44px}.story-hero .value-demo img{height:100%}@media(max-width:600px){.story-hero{gap:22px}.story-hero .intro{font-size:17px}.story-hero .hero-actions{gap:12px}}

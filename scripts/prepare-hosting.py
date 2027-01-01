@@ -12,8 +12,8 @@ ROOT_FILES = {
     "index.html", "styles.css", "script.js", "analytics.js", "icon.svg",
     "brand-type.css", "brand-theme.css", "app-brand.css", "family-consent.css", "release.json", "windows.html", "windows-release.json", "platform-downloads.css",
 }
-ASSET_EXTENSIONS = {".woff2", ".woff", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico"}
-APP_NOTICES = {"app/THIRD_PARTY_NOTICES.txt", "app/index.html", "app/legacy.html"}
+ASSET_EXTENSIONS = {".woff2", ".woff", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".gif"}
+APP_NOTICES = {"app/THIRD_PARTY_NOTICES.txt", "app/index.html", "app/legacy.html", "app/demo-guide.js"}
 
 def allowed(name):
     parts = Path(name).parts
@@ -21,13 +21,16 @@ def allowed(name):
         return False
     return (name in {"assets/fonts/work-sans-OFL.txt", "assets/fonts/oswald-OFL.txt", "assets/fonts/jetbrains-mono-OFL.txt"}
             or name in ROOT_FILES or name in APP_NOTICES
+            or (name in {"assets/demos/player.js", "assets/demos/player.css"})
             or (parts[0] == "assets" and Path(name).suffix in ASSET_EXTENSIONS)
             or (name.startswith("app/assets/") and Path(name).suffix in ASSET_EXTENSIONS)
             or (name.startswith("app/licenses/") and Path(name).suffix == ".txt")
             or name in {"downloads/START_HERE.txt", "assets/platforms/LICENSE.txt"})
 
 tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
-files = sorted(name for name in tracked if name and allowed(name))
+reviewed_demos = [str(p.relative_to(ROOT)) for p in (ROOT / "assets/demos").glob("*") if p.suffix in {".gif", ".jpg", ".js", ".css"}]
+reviewed_demo_guide = ["app/demo-guide.js"]
+files = sorted({name for name in tracked + reviewed_demos + reviewed_demo_guide if name and allowed(name)})
 assert ROOT_FILES <= set(files), "Required website assets are missing"
 for name in files:
     assert not (ROOT / name).is_symlink(), f"Symlink is not publishable: {name}"
