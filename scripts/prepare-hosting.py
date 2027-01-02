@@ -52,16 +52,11 @@ for name in files:
     if name == 'index.html':
         # Link to the public help page without embedding the raw invite.
         invite = os.getenv('LAZO_DISCORD_URL')
-        mail = os.getenv('LAZO_SUPPORT_EMAIL', 'connect@lazo.tools')
         links=[]
         if invite != '':
             if invite is not None and not re.fullmatch(r'https://(?:discord[.]gg/|discord[.]com/invite/)[a-zA-Z0-9_-]+',invite):
                 raise ValueError('Invalid Discord invite')
             links.append(f'<a data-help="discord" href="https://lazo.tools/discord/">Join Lazo on Discord</a>')
-        if mail:
-            if not re.fullmatch(r'[A-Za-z0-9._+-]+@lazo[.]tools',mail):
-                raise ValueError('Invalid support address')
-            links.append(f'<a data-help="email" href="mailto:{mail}">Email support</a>')
         if not links:
             links.append('<a href="https://lazo.tools/discord/">Setup help</a>')
         target.write_text(target.read_text().replace('<!-- lazo-support -->',' '.join(links)))
