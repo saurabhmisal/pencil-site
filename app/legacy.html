@@ -7234,7 +7234,7 @@ function ActionPanel({
     className: "eyebrow"
   }, "REVIEW BEFORE SAVING"), React.createElement("h3", null, preview.request), React.createElement("p", {
     className: "muted"
-  }, preview.kind === 'tasks' ? 'Only lines explicitly marked Action, Todo or Task are included. Edit or remove items below. Owners and dates need your review.' : 'Collected source excerpts, with no AI rewriting. Saving replaces this project’s working document.'), preview.kind === 'tasks' ? React.createElement(React.Fragment, null, !preview.items.length && React.createElement("p", null, "No new explicitly marked action items. Add \u201CAction: \u2026\u201D to a source to try this."), preview.items.map((item, i) => React.createElement("div", {
+  }, preview.kind === 'tasks' ? 'Only lines explicitly marked Action, Todo or Task are included. Edit or remove items below. Owners and dates need your review.' : 'Collected source excerpts. Saving replaces this project’s working document.'), preview.kind === 'tasks' ? React.createElement(React.Fragment, null, !preview.items.length && React.createElement("p", null, "No new explicitly marked action items. Add \u201CAction: \u2026\u201D to a source to try this."), preview.items.map((item, i) => React.createElement("div", {
     className: "review-task",
     key: item.sourceId + '-' + i
   }, React.createElement(_input.Input, {

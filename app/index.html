@@ -13703,7 +13703,7 @@ function ConversationLibrary({
     value: p.id
   }, p.name))))), data.demoScenario && React.createElement("p", {
     className: "collection-caption"
-  }, data.demoScenario.people.length, " fictional colleagues \xB7 sample discussions. These are interactive examples, not live team messages."), collection.items.map(c => React.createElement("button", {
+  }, data.demoScenario.people.length, " colleagues \xB7 sample discussions."), collection.items.map(c => React.createElement("button", {
     key: c.id,
     className: "conversation-library-row",
     onClick: () => openConversation(c.project, c.messageId)
@@ -13831,7 +13831,7 @@ function WorkspaceOverview({
     className: "collection-heading"
   }, React.createElement("div", null, React.createElement("div", {
     className: "eyebrow"
-  }, data.demoScenario ? 'AsterCloud · FICTIONAL CPO WORKSPACE' : 'YOUR WORKSPACE'), React.createElement("h1", null, React.createElement(_lucideReact.Folder, {
+  }, data.demoScenario ? 'AsterCloud workspace' : 'YOUR WORKSPACE'), React.createElement("h1", null, React.createElement(_lucideReact.Folder, {
     className: "page-heading-icon tone-blue",
     size: 21,
     "aria-hidden": "true"
@@ -13957,7 +13957,7 @@ function WorkspaceOverview({
     tabIndex: -1
   }, "People & discussions"), React.createElement("span", null, people.length)), React.createElement("p", {
     className: "collection-caption"
-  }, "Fictional colleagues across ", data.demoScenario.teams.length, " teams. Open a person to resume their sample discussion."), React.createElement("div", {
+  }, "Colleagues across ", data.demoScenario.teams.length, " teams. Open a person to resume their discussion."), React.createElement("div", {
     className: "workspace-people-controls"
   }, React.createElement("label", {
     className: "collection-search"
@@ -14043,7 +14043,7 @@ function WorkspacePreferences({
   }];
   const help = {
     drive: 'Sample files from Product office / FY27 planning. Original text and observed versions stay linked to derived knowledge.',
-    slack: 'Sample product-leadership discussions. Messages are evidence snapshots, not a live chat connection.',
+    slack: 'Sample product-leadership discussions.',
     notion: 'Sample planning pages from the product operating system, with project context and original source references.',
     local: 'Import PDF, DOCX and readable exports up to 8 MB. Large text is split into source sections. PDF extraction requires the Mac reader. Correct a source to retain its version history.',
     journal: 'Notes created in Daily journal are stored by date and can be filed into a project. Open the original note from its source.'
@@ -14055,7 +14055,7 @@ function WorkspacePreferences({
   }, React.createElement("div", null, React.createElement("h2", null, React.createElement(_lucideReact.Link2, {
     className: "section-heading-icon tone-blue",
     size: 16
-  }), "Connected sources"), React.createElement("p", null, demo ? 'Sample connections illustrate the workflow. Pause, resume and refresh update this demo only.' : 'Sources currently stored in this workspace. Import and journal tools work locally.')), React.createElement("button", {
+  }), "Connected sources"), React.createElement("p", null, demo ? 'Explore the sample sources behind each project.' : 'Sources currently stored in this workspace. Import and journal tools work locally.')), React.createElement("button", {
     onClick: () => setView('Knowledge')
   }, "Browse knowledge", React.createElement(_lucideReact.ArrowUpRight, {
     size: 14
@@ -15862,7 +15862,7 @@ function WorkspaceChrome({
     onClick: () => navigate('Workspace')
   }, React.createElement("span", {
     className: "workspace-avatar"
-  }, demo || cpoFixture ? 'A' : 'P'), React.createElement("span", null, demo || cpoFixture ? 'AsterCloud · CPO' : 'Personal workspace', React.createElement("small", null, demo ? 'Sample workspace' : cpoFixture ? 'Fictional data · saved locally' : 'On this computer')))), React.createElement("div", {
+  }, demo || cpoFixture ? 'A' : 'P'), React.createElement("span", null, demo || cpoFixture ? 'AsterCloud · CPO' : 'Personal workspace', React.createElement("small", null, demo ? 'Sample workspace' : cpoFixture ? 'Sample data · saved locally' : 'On this computer')))), React.createElement("div", {
     className: "sidebar-scroll"
   }, navigationOrder.order.sections.map(id => React.createElement("div", {
     key: id,
@@ -17669,17 +17669,17 @@ function SampleModel({
 }) {
   return local ? React.createElement("span", {
     className: "prompt-local",
-    title: "Saving text does not call a model."
+    title: "Save this text in the current workspace."
   }, "Saved locally") : badge ? React.createElement("span", {
     className: "prompt-sample",
-    title: "Sample retrieval only. No model is called."
+    title: "Answers use this project’s sample sources."
   }, React.createElement("i", {
     "aria-hidden": "true"
   }), "Sample mode") : React.createElement("select", {
     "aria-label": "Model (demo)",
     disabled: true,
-    title: "This preview uses sample retrieval. Connected models are selectable in your own workspace."
-  }, React.createElement("option", null, "Sample retrieval \xB7 no AI"));
+    title: "Sample mode uses the sources already in this workspace."
+  }, React.createElement("option", null, "Sample sources"));
 }
 },{"react":"vendor/8e9b421133dade2199.mjs"}],
 "src/InboxWorkspace.tsx":[function(require,module,exports){
@@ -18622,7 +18622,7 @@ function DocumentsWorkspace({
     className: "tone-violet"
   }), demo ? 'Create a sample project draft' : 'Create from project evidence'), React.createElement("button", {
     onClick: () => setCreating(false)
-  }, "Cancel")), React.createElement("p", null, demo ? 'Try a workflow using this project’s sample sources. No model is called.' : 'Choose a project and workflow. Pencil uses its saved sources to prepare an editable draft.'), React.createElement("div", {
+  }, "Cancel")), React.createElement("p", null, demo ? 'Try a workflow using this project’s sample sources.' : 'Choose a project and workflow. Pencil uses its saved sources to prepare an editable draft.'), React.createElement("div", {
     className: "document-create-fields"
   }, React.createElement("label", null, "Project", React.createElement("select", {
     "aria-label": "Draft project",
@@ -18653,7 +18653,7 @@ function DocumentsWorkspace({
     onClick: () => onCreate(draftMode === 'ai')
   }, React.createElement(_lucideReact.Sparkles, {
     size: 14
-  }), "Create project draft")), React.createElement("small", null, scope === 'all' ? 'Choose a project to see its available sources.' : available.length + ' available sources'), !demo && draftMode === 'template' && React.createElement("small", null, "Uses a local template with your saved evidence. No model is called."), scope !== 'all' && draftMode === 'ai' && modelControls(workflow, scope)), React.createElement("div", {
+  }), "Create project draft")), React.createElement("small", null, scope === 'all' ? 'Choose a project to see its available sources.' : available.length + ' available sources'), !demo && draftMode === 'template' && React.createElement("small", null, "Uses a local template with your saved evidence."), scope !== 'all' && draftMode === 'ai' && modelControls(workflow, scope)), React.createElement("div", {
     className: "collection-toolbar"
   }, React.createElement("label", {
     className: "collection-search"
@@ -20305,7 +20305,7 @@ function JournalWorkspace({
     onChange: e => setQuestion(e.target.value),
     placeholder: "What should I follow up on?",
     required: true
-  })), demo && React.createElement("small", null, "Sample response only. No model is called.")));
+  })), demo && React.createElement("small", null, "Sample answer")));
 }
 },{"react":"vendor/8e9b421133dade2199.mjs","lucide-react":"vendor/22cc36ace1640cb5bc.mjs","./lib/journal.js":"src/lib/journal.js","./lib/calendar.js":"src/lib/calendar.js","./PromptComposer":"src/PromptComposer.tsx","./lib/visual-identity.js":"src/lib/visual-identity.js","./JournalNavigator":"src/JournalNavigator.tsx","./AIControls":"src/AIControls.tsx","./DailyRecap":"src/DailyRecap.tsx","./lib/update-restart.js":"src/lib/update-restart.js","./TodayTasks":"src/TodayTasks.tsx"}],
 "src/lib/journal.js":[function(require,module,exports){
@@ -21373,7 +21373,7 @@ function ConversationComposer({
     })),
     hint: React.createElement(React.Fragment, null, React.createElement("span", {
       className: "conversation-keyboard-hint"
-    }, "Enter to ", mode === 'organize' ? 'save' : 'send', React.createElement("span", null, "\xB7"), "Shift + Enter for a new line"), demo && React.createElement("span", null, "No model is called"))
+    }, "Enter to ", mode === 'organize' ? 'save' : 'send', React.createElement("span", null, "\xB7"), "Shift + Enter for a new line"))
   }, React.createElement("label", {
     className: "prompt-field-label",
     htmlFor: "live-composer"
@@ -21597,7 +21597,7 @@ function ConversationContext({
     size: 14
   })), React.createElement("div", {
     className: "thread-context-body"
-  }, React.createElement("dl", null, React.createElement("div", null, React.createElement("dt", null, "Look-back window"), React.createElement("dd", null, "All history \xB7 ", history.length, " saved messages and ", sources.length, " available sources in this project. No date or message-count cutoff. Relevant passages are selected from this entire history for each question.")), React.createElement("div", null, React.createElement("dt", null, "What Pencil receives"), React.createElement("dd", null, mode === 'organize' ? 'Your submitted text is saved and organized into this project. This does not search past conversations.' : demo ? 'Demo: your question is keyword-matched against sample notes and the entire saved conversation history in this project. Matching historical messages link back to their original conversation. No model or external account is called.' : mode === 'memory' ? 'Your question, relevant project source passages and matching conversations from any saved date. Previous replies are labelled historical recollections, not verified evidence. Prompt size is bounded; the searchable history is not.' : 'Your question plus relevant older conversations and recent project messages, selected across all saved history. Saved sources are not searched in Chat; use Ask your memory for cited evidence.')), React.createElement("div", null, React.createElement("dt", null, "Project boundary"), React.createElement("dd", null, "All history applies to ", name, ". Choose another project to use its history. Deleted content and material you can no longer access are excluded.")), React.createElement("div", null, React.createElement("dt", null, "Where context comes from"), React.createElement("dd", null, demo ? 'Sample journal, Drive, Slack and Notion records already stored in this demo. These are fictional examples, not connected accounts.' : 'Sources saved on this computer. Account connections are shown in Settings. Pencil does not fetch arbitrary files or silently browse external services.', " Citations under each answer show the sources actually used."))), React.createElement("div", {
+  }, React.createElement("dl", null, React.createElement("div", null, React.createElement("dt", null, "Look-back window"), React.createElement("dd", null, "All history \xB7 ", history.length, " saved messages and ", sources.length, " available sources in this project. No date or message-count cutoff. Relevant passages are selected from this entire history for each question.")), React.createElement("div", null, React.createElement("dt", null, "What Pencil receives"), React.createElement("dd", null, mode === 'organize' ? 'Your submitted text is saved and organized into this project. This does not search past conversations.' : demo ? 'Your question is matched against sample notes and saved conversations in this project. Matching messages link back to their original conversation.' : mode === 'memory' ? 'Your question, relevant project source passages and matching conversations from any saved date. Previous replies are labelled historical recollections, not verified evidence. Prompt size is bounded; the searchable history is not.' : 'Your question plus relevant older conversations and recent project messages, selected across all saved history. Saved sources are not searched in Chat; use Ask your memory for cited evidence.')), React.createElement("div", null, React.createElement("dt", null, "Project boundary"), React.createElement("dd", null, "All history applies to ", name, ". Choose another project to use its history. Deleted content and material you can no longer access are excluded.")), React.createElement("div", null, React.createElement("dt", null, "Where context comes from"), React.createElement("dd", null, demo ? 'Sample journal, Drive, Slack and Notion sources stored in this workspace.' : 'Sources saved on this computer. Account connections are shown in Settings. Pencil does not fetch arbitrary files or silently browse external services.', " Citations under each answer show the sources actually used."))), React.createElement("div", {
     className: "thread-source-heading"
   }, React.createElement("strong", null, "Available sources \xB7 ", sources.length), React.createElement("button", {
     onClick: onKnowledge
@@ -22479,7 +22479,7 @@ function CalendarPreferences({
       onChange: e => onUpdate(c, {
         color: e.target.value
       })
-    })), React.createElement("p", null, c.lastSynced ? 'Last updated ' + new Date(c.lastSynced).toLocaleString() : 'No saved update yet'), c.coverageStart && React.createElement("p", null, "Saved dates: ", c.coverageStart.slice(0, 10), " to ", c.coverageEnd?.slice(0, 10) || '—'), React.createElement("p", null, demo ? 'Fictional data for trying the interface. No external account is connected.' : google ? 'Changes and refreshes use your connected Google account.' : subscription ? 'Refreshes while Pencil is running. Provider updates may take longer.' : 'This file does not sync automatically. Import a newer file or add a subscription to keep it current.'), c.error && React.createElement("p", {
+    })), React.createElement("p", null, c.lastSynced ? 'Last updated ' + new Date(c.lastSynced).toLocaleString() : 'No saved update yet'), c.coverageStart && React.createElement("p", null, "Saved dates: ", c.coverageStart.slice(0, 10), " to ", c.coverageEnd?.slice(0, 10) || '—'), React.createElement("p", null, demo ? 'Sample source · no account connected.' : google ? 'Changes and refreshes use your connected Google account.' : subscription ? 'Refreshes while Pencil is running. Provider updates may take longer.' : 'This file does not sync automatically. Import a newer file or add a subscription to keep it current.'), c.error && React.createElement("p", {
       role: "status",
       className: "calendar-connection-error"
     }, c.error), React.createElement("button", {
@@ -22911,7 +22911,7 @@ function MeetingPanel({
     }
   })), React.createElement("small", {
     className: "meeting-muted"
-  }, demo ? 'Sample retrieval only. No model or live account is accessed.' : 'Answers use saved sources. No live browsing or calendar changes are performed.')), React.createElement("section", {
+  }, demo ? 'Search the sample sources saved in this workspace.' : 'Answers use saved sources. No live browsing or calendar changes are performed.')), React.createElement("section", {
     role: "tabpanel",
     id: "meeting-panel-details",
     "aria-labelledby": "meeting-tab-details",
@@ -23535,7 +23535,7 @@ function createDemoClient({
     revision: 1,
     encrypted: false,
     model: 'Sample answers · no live AI',
-    storage: 'Demo only · not saved to disk',
+    storage: 'Session only · resets on reload',
     retentionDays: 0,
     pencil: {
       draft: '',
@@ -23971,7 +23971,7 @@ function createDemoClient({
         const source = s.pencil.memory.sources.find(x => x.id === body.id && x.status === 'active');
         if (!source || source.journal.version !== body.version) throw Error('Save your note before asking.');
         result = {
-          answer: 'Sample response from this note:\n\n' + source.versions.at(-1).text + '\n\nDemo mode does not call a model.',
+          answer: 'Sample response from this note:\n\n' + source.versions.at(-1).text,
           sourceId: source.id
         };
       } else if (route === 'capture') {
@@ -23986,7 +23986,7 @@ function createDemoClient({
         }, {
           id: uid(),
           role: 'assistant',
-          text: 'Your original note is saved in this sample workspace. Open the source below to inspect or correct it. Demo mode does not run AI extraction.',
+          text: 'Your note is saved in this sample workspace. Open the source below to inspect or correct it.',
           project: body.project,
           citations: [source.id],
           created: now()
@@ -24006,7 +24006,7 @@ function createDemoClient({
         source.versions.push({
           id: uid(),
           number: source.versions.length + 1,
-          text: source.versions.at(-1).text + '\n\nUser correction (sample, no AI rewrite): ' + body.correction,
+          text: source.versions.at(-1).text + '\n\nYour correction: ' + body.correction,
           recorded: now()
         });
         s.artifacts.filter(a => a.sourceIds.includes(source.id)).forEach(a => a.stale = true);
@@ -24182,7 +24182,7 @@ function createDemoClient({
           s.artifacts.filter(a => a.sourceIds.includes(source.id)).forEach(a => a.stale = true);
           s.pencil.memory.pages.filter(p => p.sections.some(section => section.refs.some(r => r.sourceId === source.id))).forEach(p => {
             p.sections = [];
-            p.body = 'Source updated. Demo mode does not rebuild derived knowledge.';
+            p.body = 'Source updated. Existing summaries stay as they are.';
             p.revision++;
           });
         } else if (body.type === 'source-access') {
@@ -24215,7 +24215,7 @@ function createDemoClient({
           id: uid(),
           patches: []
         };
-      } else throw Error('This requires the local Pencil runtime. Demo mode does not connect to services.');
+      } else throw Error('Open Pencil on your computer to connect services.');
       s.revision++;
       return snap(result);
     } catch (e) {
@@ -24269,7 +24269,7 @@ function expandCpoDemo(state, {
       person = people[i % 96],
       provider = providers[i % 5],
       id = 'cpo-source-' + i;
-    const text = `${topics[i % 12]} for ${p.name}.\n\n${bodies[i % 4]}\n\nOwner: ${person.name}, ${person.role}. Next step: review option ${i % 3 + 1} with the ${person.team} team. Evidence: fictional CPO demonstration item ${i + 1}.`;
+    const text = `${topics[i % 12]} for ${p.name}.\n\n${bodies[i % 4]}\n\nOwner: ${person.name}, ${person.role}. Next step: review option ${i % 3 + 1} with the ${person.team} team. Source: sample note ${i + 1}.`;
     const record = {
       id,
       noteId: 'note-' + id,
@@ -24325,7 +24325,7 @@ function expandCpoDemo(state, {
   for (let i = 0; i < 180; i++) state.everyday.inbox.push({
     id: 'cpo-inbox-' + i,
     title: `${topics[i % 12]} · follow up with ${people[i % 96].name}`,
-    content: `${bodies[i % 4]}\n\nFrom ${people[i % 96].team}. Fictional sample capture ${i + 1}.`,
+    content: `${bodies[i % 4]}\n\nFrom ${people[i % 96].team}. Sample capture ${i + 1}.`,
     projectId: projects[i % projects.length].id,
     status: 'new',
     version: 1,
@@ -24392,7 +24392,7 @@ function expandCpoDemo(state, {
         ...common,
         id: conversationId + '-assistant-' + turn,
         role: 'assistant',
-        text: `Sample discussion summary: ${bodies[(i + turn) % 4]}\n\nFollow up with ${person.name} and the ${person.team} team. This is fictional demonstration content, not a live team message or model response.`,
+        text: `Sample discussion summary: ${bodies[(i + turn) % 4]}\n\nFollow up with ${person.name} and the ${person.team} team.`,
         citations: records.map(s => s.id)
       });
     }
@@ -24419,7 +24419,7 @@ function expandCpoDemo(state, {
     id: 'cpo',
     company: 'AsterCloud',
     role: 'Chief Product Officer',
-    description: 'Fictional product organisation · all people, messages and business records are sample data.',
+    description: 'AsterCloud sample organisation.',
     people,
     teams,
     connectors: providers.map((id, i) => ({
@@ -24458,7 +24458,7 @@ function addCpoCalendarEvents(state, {
       status: 'confirmed',
       busy: true,
       location: 'Sample meeting room',
-      description: 'Fictional CPO calendar snapshot. No account is connected.'
+      description: 'AsterCloud sample calendar.'
     });
   }
 }
